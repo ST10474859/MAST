@@ -1,13 +1,122 @@
-> Why do I have a folder named ".expo" in my project?
+Menu Manager App (MAST POE Project) 
 
-The ".expo" folder is created when an Expo project is started using "expo start" command.
+Overview 
 
-> What do the files contain?
+This project is a React Native + TypeScript mobile app created for the Mobile App Scripting (MAST5112) Portfolio of Evidence. 
+The app allows users to add dishes, view them, check details, and calculate the average price of all dishes. 
 
-- "devices.json": contains information about devices that have recently opened this project. This is used to populate the "Development sessions" list in your development builds.
-- "settings.json": contains the server configuration that is used to serve the application manifest.
+It demonstrates: 
 
-> Should I commit the ".expo" folder?
+The use of React Navigation between multiple screens. 
 
-No, you should not share the ".expo" folder. It does not contain any information that is relevant for other developers working on the project, it is specific to your machine.
-Upon project creation, the ".expo" folder is already added to your ".gitignore" file.
+State management using React’s useState hook. 
+
+Input validation for required fields. 
+
+Dynamic display of user-entered data. 
+
+TypeScript typing for safety and structure. 
+
+Project Structure 
+
+MenuManager/ 
+│ 
+├── App.tsx 
+├── screens/ 
+│   ├── HomeScreen.tsx 
+│   ├── AddDishScreen.tsx 
+│   ├── ShopScreen.tsx 
+│   ├── DetailScreen.tsx 
+│   └── AverageScreen.tsx 
+└── README.md 
+ 
+
+ 
+
+How the App Works 
+
+1 App 
+
+The main entry point of the app. 
+
+Defines all screen routes using React Navigation’s Stack Navigator. 
+
+Holds the global state (dishes) that stores all dish information. 
+
+Passes dishes and setDishes as props to other screens. 
+
+2 HomeScreen 
+
+The home page that connects the user to other screens. 
+
+Displays navigation buttons to: 
+
+Add a new dish 
+
+View all dishes (Shop) 
+
+Calculate average prices 
+
+3 AddDishScreen 
+
+Screen where the user can enter new dish details. 
+
+Contains three input fields: 
+
+Dish name 
+
+Price 
+
+Category 
+
+Uses simple validation to ensure all fields are filled. 
+
+4 ShopScreen 
+
+Displays the list of all dishes added by the user. 
+
+Each item is clickable; tapping it opens the DetailScreen. 
+
+5 DetailScreen 
+
+Shows detailed information about a selected dish. 
+
+Displays name, price, and category. 
+
+6 AverageScreen 
+
+Calculates and displays the average price of all dishes in the list. 
+
+If no dishes are added, it shows a “No dishes added yet” message. 
+
+Programming Concepts Used 
+
+Concept 
+
+Explanation 
+
+State Management 
+
+useState is used to store and update dishes dynamically. 
+
+Navigation 
+
+React Navigation is used for moving between screens and passing parameters. 
+
+Validation 
+
+Ensures users cannot leave fields blank. 
+
+Lists & Mapping 
+
+FlatList dynamically displays all dishes. 
+
+TypeScript Interfaces 
+
+Dish and RootStackParamList enforce structure and prevent runtime errors. 
+
+Props & Route Params 
+
+Screens receive data and functions through navigation props. 
+
+
